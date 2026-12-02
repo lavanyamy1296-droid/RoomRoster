@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RoomRoster — Workspace bookings</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">R</span><span>roomroster<small>SPACE, ORGANIZED.</small></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav active" id="navOverview"><span>▦</span> Overview</button>
+      <button class="nav" id="navRooms"><span>▤</span> Rooms & spaces</button>
+      <div class="side-bottom"><div class="avatar">RR</div><div><b>Workspace admin</b><small>Local demo account</small></div></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div><div class="eyebrow">YOUR SPACE, YOUR SCHEDULE</div><h1>Workspace overview</h1></div><button class="theme-btn" id="themeBtn" title="Toggle theme">◐</button></header>
+      <section class="welcome"><div><div class="eyebrow light">BOOK SMART. WORK BETTER.</div><h2>Make room for<br>great ideas.</h2><p>Find a space. Reserve a slot. Keep your day flowing.</p></div><div class="welcome-art"><div class="art-card card-a">◷<small>Focused time</small></div><div class="art-card card-b">▣<small>Shared spaces</small></div><div class="art-ring"></div></div></section>
+      <section class="stats">
+        <article class="stat"><span class="stat-icon violet">▦</span><div><small>Available spaces</small><strong id="roomCount">—</strong></div></article>
+        <article class="stat"><span class="stat-icon blue">◷</span><div><small>Today's bookings</small><strong id="todayCount">—</strong></div></article>
+        <article class="stat"><span class="stat-icon green">✦</span><div><small>Total reservations</small><strong id="totalCount">—</strong></div></article>
+      </section>
+      <section class="content-grid">
+        <div class="panel booking-panel"><div class="panel-head"><div><h3>Reserve a space</h3><p>Book a room for your next session.</p></div><span class="badge">NEW BOOKING</span></div>
+          <form id="bookingForm">
+            <label>Session name<input name="title" placeholder="e.g. Project brainstorming" maxlength="90" required></label>
+            <div class="form-row"><label>Booking host<input name="host" placeholder="Your name" maxlength="60" required></label><label>Room<select name="roomId" id="roomSelect" required></select></label></div>
+            <div class="form-row"><label>Date<input type="date" name="date" id="dateInput" required></label><label>Attendees<input type="number" name="attendees" min="1" max="8" value="2" required></label></div>
+            <div class="form-row"><label>Start time<select name="start" id="startSelect" required></select></label><label>End time<select name="end" id="endSelect" required></select></label></div>
+            <div class="hint" id="roomHint">Select a room to view its capacity and features.</div>
+            <button class="primary" type="submit">Create reservation <span>↗</span></button><div class="message" id="formMessage" role="status"></div>
+          </form>
+        </div>
+        <div class="panel room-panel"><div class="panel-head"><div><h3>Spaces at a glance</h3><p>Pick the right setting.</p></div><button class="text-btn" id="viewAll">View all →</button></div><div id="roomCards" class="room-cards"></div></div>
+      </section>
+      <section class="panel schedule-panel"><div class="panel-head"><div><h3>Upcoming reservations</h3><p>Your workspace schedule, all in one place.</p></div><div class="schedule-tools"><input id="searchInput" placeholder="Search sessions…" aria-label="Search reservations"><select id="dateFilter"><option value="all">All dates</option><option value="today">Today</option><option value="future">Upcoming</option></select></div></div><div class="table-wrap"><table><thead><tr><th>SESSION</th><th>SPACE</th><th>DATE & TIME</th><th>HOST</th><th>TEAM</th><th></th></tr></thead><tbody id="bookingRows"></tbody></table></div><div id="emptyState" class="empty" hidden><span>◷</span><b>No reservations found</b><p>Try a different search or create a new booking.</p></div></section>
+      <footer>RoomRoster <span>·</span> A local full-stack demo <span>·</span> Built for better workdays</footer>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

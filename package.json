@@ -1,0 +1,8 @@
+{
+  "name": "roomroster-fullstack",
+  "version": "1.0.0",
+  "description": "Shared workspace booking system built with Node.js and vanilla JavaScript",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}
